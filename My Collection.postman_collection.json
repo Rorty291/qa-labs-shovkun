@@ -1,0 +1,670 @@
+{
+  "info": {
+    "_postman_id": "28cbe883-a49b-4041-b99b-a8ccd3b48bef",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60851130",
+    "_collection_link": "https://go.postman.co/collection/60851130-28cbe883-a49b-4041-b99b-a8ccd3b48bef?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Варіант 18",
+      "item": [
+        {
+          "name": "TC-01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response time is below 2000ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Response contains bookingid\", function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property(\"bookingid\");",
+                  "  pm.expect(json.bookingid).to.be.a(\"number\");",
+                  "  pm.environment.set(\"bookingId\", json.bookingid);",
+                  "});",
+                  "pm.test(\"Environment bookingId ({{bookingId}}) matches returned bookingid\", function () {",
+                  "  pm.expect(Number(pm.environment.get(\"bookingId\"))).to.eql(pm.response.json().bookingid);",
+                  "});",
+                  "pm.test(\"Booking data matches request\", function () {",
+                  "  const b = pm.response.json().booking;",
+                  "  pm.expect(b.firstname).to.eql(\"Shovkun\");",
+                  "  pm.expect(b.lastname).to.eql(\"Test18\");",
+                  "  pm.expect(b.totalprice).to.eql(1500);",
+                  "  pm.expect(b.depositpaid).to.eql(true);",
+                  "  pm.expect(b.bookingdates.checkin).to.eql(\"2026-11-10\");",
+                  "  pm.expect(b.bookingdates.checkout).to.eql(\"2026-11-14\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-02",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Missing firstname is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-03",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Missing lastname is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-04",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Missing totalprice is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-05",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Missing depositpaid is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-06",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Missing bookingdates is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-07",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Empty bookingdates is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-08",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Non-numeric totalprice is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": \"abc\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-09",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Non-boolean depositpaid is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": \"yes\",\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Invalid checkin date is rejected (4xx/5xx)\", function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"not-a-date\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-11",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Malformed JSON is rejected with 400\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"No booking is created\", function () {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"bookingid\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Test\"\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-12",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(`Response time: ${pm.response.responseTime} ms`, function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Environment token is set ({{token}})\", function () {",
+                  "  pm.expect(pm.environment.get(\"token\"), \"token\").to.be.ok;",
+                  "});",
+                  "pm.test(\"Status code is 200 (additionalneeds is optional)\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response contains bookingid\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property(\"bookingid\");",
+                  "});",
+                  "pm.test(\"Booking has required fields\", function () {",
+                  "  const b = pm.response.json().booking;",
+                  "  pm.expect(b.firstname).to.eql(\"Shovkun\");",
+                  "  pm.expect(b.lastname).to.eql(\"Test18\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Restful Booker — Shovkun",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Час відповіді менше 1000 мс\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Відповідь містить bookingid\", function () {",
+              "    pm.expect(body).to.have.property(\"bookingid\");",
+              "    pm.expect(body.bookingid).to.be.a(\"number\");",
+              "});",
+              "",
+              "// зберегти значення для наступних запитів",
+              "pm.environment.set(\"bookingId\", body.bookingid);",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firstname\": \"Shovkun\",\r\n  \"lastname\": \"Test18\",\r\n  \"totalprice\": 1500,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-11-10\",\r\n    \"checkout\": \"2026-11-14\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
